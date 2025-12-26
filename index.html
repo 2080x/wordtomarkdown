@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Word（DOCX）转 Markdown</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__title">Word（DOCX）→ Markdown</div>
+        <div class="brand__subtitle">默认使用在线（Pandoc）生成更高质量的 Markdown</div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panes">
+        <div class="pane">
+          <div class="pane__header">
+            <h2 class="pane__title">原文件预览</h2>
+            <div class="pane__tools">
+              <div class="tabs" role="tablist" aria-label="预览模式">
+                <button id="viewWordBtn" class="btn btn--secondary btn--small is-active" type="button" role="tab">
+                  Word 预览
+                </button>
+                <button id="viewPdfBtn" class="btn btn--secondary btn--small" type="button" role="tab">
+                  PDF 预览
+                </button>
+              </div>
+              <button id="convertBtn" class="btn btn--primary btn--small" disabled>转换为 Markdown</button>
+              <button id="downloadPdfBtn" class="btn btn--secondary btn--small" type="button" disabled>下载 PDF</button>
+              <button id="clearPreviewBtn" class="btn btn--secondary btn--small" disabled>清空</button>
+            </div>
+          </div>
+          <div class="pane__body pane__stack" aria-label="原文件预览区域">
+            <div class="dropzone dropzone--pane" id="dropzone" aria-label="拖拽上传区域">
+              <div class="dropzone__hint">
+                <div class="dropzone__title">拖拽 .docx 到这里</div>
+                <div class="dropzone__desc">或点击右侧按钮选择文件</div>
+              </div>
+              <label class="file">
+                <input id="fileInput" type="file" accept=".docx" />
+                <span id="fileLabel">选择 .docx 文件</span>
+              </label>
+            </div>
+            <div id="preview" class="preview" aria-label="Word 预览区域">
+              <div class="placeholder">上传 .docx 后在这里预览内容</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="pane__header">
+            <h2 class="pane__title">Markdown 输出</h2>
+            <div class="pane__tools">
+              <label class="engine">
+                <span class="engine__label">Markdown 引擎</span>
+                <select id="engineSelect" class="select" aria-label="选择 Markdown 转换引擎">
+                  <option value="pandoc" selected>在线（Pandoc，推荐）</option>
+                  <option value="textutil">离线（textutil，兼容）</option>
+                </select>
+              </label>
+              <span id="mdInfo" class="meta"></span>
+              <button id="copyBtn" class="btn btn--secondary btn--small" disabled>复制</button>
+              <button id="downloadBtn" class="btn btn--secondary btn--small" disabled>下载 .md</button>
+            </div>
+          </div>
+          <div class="pane__statusbar" aria-label="状态栏">
+            <span id="status" class="status">等待上传</span>
+            <span id="fileMeta" class="meta"></span>
+          </div>
+          <textarea
+            id="markdown"
+            class="pane__body markdown"
+            placeholder="点击“转换为 Markdown”后在这里显示完整 Markdown"
+            spellcheck="false"
+            wrap="off"
+            readonly
+          ></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__text">
+        说明：当前版本支持 .docx（不支持老的 .doc）。Word 预览优先使用 Pandoc（不可用则 textutil）；PDF 预览用于与原文件对照；Markdown 可选在线（Pandoc）或离线兜底。
+      </div>
+      <div class="footer__actions">
+        <button id="quitBtn" class="btn btn--secondary btn--small" hidden>退出程序</button>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
